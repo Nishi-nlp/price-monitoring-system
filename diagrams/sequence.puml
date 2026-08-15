@@ -3,7 +3,12 @@
 actor User
 
 participant MonitoringService
+participant ProductRepository
 
 User -> MonitoringService : monitor_products()
+
+MonitoringService -> ProductRepository : find_all_monitoring_enabled()
+
+ProductRepository --> MonitoringService : products
 
 @enduml
