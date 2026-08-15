@@ -1,0 +1,9 @@
+@startuml
+
+actor User
+
+participant MonitoringService
+
+User -> MonitoringService : monitor_products()
+
+@enduml

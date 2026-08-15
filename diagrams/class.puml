@@ -1,0 +1,79 @@
+@startuml
+
+class User {
+    id: int
+    email: str
+    password_hash: str
+
+}
+
+class Product {
+    id: int
+    user: User
+    site: str
+    url: str
+    name: str
+    monitoring_enabled: bool
+    created_at: datetime
+    updated_at: datetime
+
+    enable_monitoring()
+    disable_monitoring()
+
+
+}
+
+class PriceHistory{
+    id: int
+    product: Product 
+    price: decimal(10, 2)
+    stock_status: boolean
+    recorded_at: datetime
+
+}
+
+class MonitoringService{
+    monitor_products()
+    _compare_price()
+}
+
+class ProductRepository{
+    find_all_monitoring_enabled()
+    find_by_id()
+    save()
+}
+
+class PriceHistoryRepository{
+    find_latest()
+    save()
+}
+
+
+class BaseScraper{
+    scrape()
+}
+
+class ScraperFactory{
+    create_scraper(site: str): BaseScraper   
+}
+
+
+class NotificationService{
+    notify_price_drop()
+}
+
+
+
+MonitoringService --> ProductRepository
+MonitoringService --> PriceHistoryRepository
+MonitoringService --> ScraperFactory
+ScraperFactory --> BaseScraper
+MonitoringService --> NotificationService
+
+ProductRepository --> Product
+PriceHistoryRepository --> PriceHistory
+
+User "1" --> "*" Product
+Product "1" --> "*" PriceHistory
+
+@enduml
